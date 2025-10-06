@@ -1,0 +1,153 @@
+/* estilo.css - layout moderno para CRUD de funcionários */
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --primary:#0b63d9;
+  --accent:#0ea5e9;
+  --muted:#6b7280;
+  --radius:12px;
+  --gap:12px;
+}
+
+*{box-sizing:border-box}
+body{
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,var(--bg),#eef4ff);
+  margin:0;
+  padding:28px;
+  color:#111827;
+}
+
+.container{
+  max-width:980px;
+  margin:0 auto;
+}
+
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:18px;
+}
+
+header h1{
+  font-size:20px;
+  margin:0;
+  color:var(--primary);
+}
+
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:0 8px 30px rgba(11,99,217,0.06);
+}
+
+form{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:var(--gap);
+  align-items:center;
+}
+
+label{
+  display:block;
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"]{
+  padding:10px 12px;
+  border:1px solid #e6e9ef;
+  border-radius:8px;
+  font-size:14px;
+  background:#fff;
+}
+
+input:focus, select:focus{
+  outline:2px solid rgba(11,99,217,0.12);
+  border-color:var(--primary);
+}
+
+select{
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid #e6e9ef;
+  background:#fff;
+}
+
+.full{grid-column:1 / -1}
+
+.actions{
+  grid-column:1 / -1;
+  display:flex;
+  gap:12px;
+  justify-content:flex-end;
+  margin-top:6px;
+}
+
+button, .btn{
+  padding:10px 14px;
+  border-radius:10px;
+  border:none;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.btn-primary{
+  background:var(--primary);
+  color:#fff;
+}
+
+.btn-secondary{
+  background:#eef2ff;
+  color:var(--primary);
+  border:1px solid rgba(11,99,217,0.08);
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:12px;
+}
+
+th, td{
+  text-align:left;
+  padding:10px;
+  border-bottom:1px solid #eef2ff;
+  font-size:14px;
+}
+
+th{
+  background:#fafcff;
+  color:var(--muted);
+  font-weight:600;
+}
+
+a.action{
+  padding:6px 10px;
+  border-radius:8px;
+  text-decoration:none;
+  font-size:13px;
+  display:inline-block;
+}
+
+a.delete{ background:#fee2e2; color:#b91c1c; }
+a.view{ background:#eef2ff; color:var(--primary); }
+
+@media(max-width:900px){
+  form{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+  form{grid-template-columns:1fr}
+  .actions{justify-content:stretch}
+}
